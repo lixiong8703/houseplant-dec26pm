@@ -22,9 +22,12 @@ def check(sentence: str) -> None:
         raise SystemExit(f"sentence is {len(sentence)} chars, gate is {MAX_CHARS}")
     if "\n" in sentence:
         raise SystemExit("sentence must stay on one line")
-    # One sentence: exactly one full stop, and it ends the line.
+    # One sentence: exactly one full stop, and it ends the line. Other
+    # terminators would smuggle in a second sentence, so reject them too.
     if sentence.count(".") != 1 or not sentence.endswith("."):
         raise SystemExit("expected exactly one sentence ending in a full stop")
+    if "!" in sentence or "?" in sentence:
+        raise SystemExit("sentence must not contain extra terminators")
     lowered = sentence.lower()
     for banned in ("http", "www.", "@"):
         if banned in lowered:
